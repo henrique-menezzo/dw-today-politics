@@ -1,0 +1,196 @@
+/* Category pages sold to a partner (Sponsors.tsx). Outside the creative everything is DW: tokens of the DS 3.0
+   (page, text bold/subtle, border bold, background subtle), Libre Franklin, the section rhythm of the category page
+   (24 above the rule, 32 to the header, 32 to the content, 48 below). The partner's colors live in .sp-cr and .sp-bb. */
+:root[data-theme="dark"] { --sp-pg: #0a0909; --sp-ink: #fafafa; --sp-sub: #8f8f8f; --sp-line: #292929; --sp-tint: #151515; --sp-tint2: #292929; --sp-on: #0a0909; }
+:root[data-theme="light"] { --sp-pg: #fafafa; --sp-ink: #0a0909; --sp-sub: #5c5c5c; --sp-line: #d1d1d1; --sp-tint: #f0f0f0; --sp-tint2: #e0e0e0; --sp-on: #fafafa; }
+
+.sp, .sp-name, .sp-pres, .sp-bb { font-family: 'Libre Franklin', system-ui, sans-serif; }
+.sp p, .sp h2, .sp h3, .sp blockquote, .sp dl, .sp dd, .sp ol, .sp figure, .sp-bb p, .sp-bb h3, .sp-name h1 { margin: 0; }
+.sp button { font-family: inherit; }
+.sp button:focus-visible, .sp a:focus-visible, .sp input:focus-visible, .sp-pres:focus-visible, .sp-bb:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; border-radius: 4px; }
+.sp-num, .sp output, .l-cell p, .mt-p, .tp-t, .d-big, .g-meta span { font-variant-numeric: tabular-nums; }
+
+/* Presented by: label/400/sm in text subtle, the partner's name in DW type (no partner color in the header) */
+.sp-pres { display: inline-flex; align-items: center; gap: 8px; height: 18px; color: var(--sp-ink); text-decoration: none; white-space: nowrap; }
+.sp-pres-l { font-size: 12px; line-height: 18px; color: var(--sp-sub); }
+.sp-pres b { font-size: 15px; line-height: 18px; font-weight: 600; }
+.sp-pres:hover b { color: var(--sp-sub); }
+.sp-name { padding: 24px 16px 8px; color: var(--sp-ink); }
+.sp-name h1 { margin-bottom: 12px; font-size: 28px; line-height: 32px; font-weight: 400; }
+
+/* the section */
+.sp { padding: 24px 64px 48px; color: var(--sp-ink); }
+.sp-div { display: block; height: 1px; background: var(--sp-line); margin-bottom: 32px; font-style: normal; }
+.sp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.sp-head h2 { font-size: 16px; line-height: 16px; font-weight: 600; }
+.sp-paid { font-size: 12px; line-height: 16px; color: var(--sp-sub); white-space: nowrap; }
+.sp-body { display: grid; grid-template-columns: minmax(0, 1fr) 416px; gap: 32px; align-items: stretch; }
+.sp-use { background: var(--sp-tint); border-radius: 4px; padding: 32px; min-width: 0; }
+.sp-over { font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.sp-src { margin-top: 16px !important; font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+
+/* the partner's creative */
+.sp-cr { display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 4px; background: var(--b-bg); color: var(--b-ink); }
+.sp-cr-brand { display: flex; align-items: baseline; gap: 8px; }
+.sp-cr-brand b { font-size: 18px; line-height: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.sp-cr-brand span { font-size: 12px; line-height: 16px; opacity: 0.72; }
+.sp-cr-txt h3 { margin-bottom: 12px !important; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.sp-cr-txt p { font-size: 16px; line-height: 24px; opacity: 0.84; }
+.sp-cr-foot { margin-top: auto; }
+.sp-cta { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 4px; background: var(--b-ac); color: var(--b-on); font-size: 16px; line-height: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: filter 0.15s; }
+.sp-cta:hover { filter: brightness(1.08); }
+.sp-legal { margin-top: 12px !important; font-size: 12px; line-height: 16px; opacity: 0.72; }
+
+/* the rail: on the desktop the left column beside the feed (304), on phones a section of its own */
+.sp.rail { padding: 0; }
+.sp.rail .sp-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.sp-list > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
+.sp-list > div + div { box-shadow: inset 0 1px 0 var(--sp-line); }
+.sp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; margin-top: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--sp-line); color: var(--sp-ink); font-size: 14px; line-height: 14px; font-weight: 600; text-decoration: none; transition: background 0.15s; }
+.sp-btn:hover { background: var(--sp-tint); }
+
+/* ---- Faith x Hallow ---- */
+.sp-gospel { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; }
+.g-verse { margin: 16px 0 12px !important; font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 500; font-size: 28px; line-height: 38px; text-wrap: pretty; }
+.g-ref { font-size: 14px; line-height: 20px; color: var(--sp-sub); }
+.g-play { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
+.g-btn { flex: none; width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; background: var(--sp-ink); color: var(--sp-on); transition: transform 0.15s; }
+.g-btn:active { transform: scale(0.96); }
+.g-meta { flex: 1; min-width: 0; }
+.g-meta p { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px !important; font-size: 14px; line-height: 16px; }
+.g-meta span { font-size: 12px; color: var(--sp-sub); }
+.g-bar { display: block; height: 4px; border-radius: 2px; background: var(--sp-tint2); overflow: hidden; font-style: normal; }
+.g-bar i { display: block; height: 100%; border-radius: 2px; background: var(--sp-ink); transition: width 0.9s linear; font-style: normal; }
+.g-rosary ol { list-style: none; padding: 0; margin-top: 12px !important; display: flex; flex-direction: column; gap: 4px; }
+.g-rosary button { width: 100%; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px 0 10px; border-radius: 4px; background: var(--sp-pg); font-size: 14px; line-height: 16px; text-align: left; transition: background 0.15s; }
+.g-rosary button:hover { background: var(--sp-tint2); }
+.g-n { flex: none; width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; background: var(--sp-tint2); font-size: 12px; line-height: 12px; font-weight: 600; }
+.g-rosary button[aria-pressed="true"] .g-n { background: var(--sp-ink); color: var(--sp-on); }
+.g-count { margin-top: 12px !important; font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.pi-t { font-size: 14px; line-height: 20px; font-weight: 600; }
+.pi-n { margin-top: 4px !important; font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.pi-b { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--sp-tint); font-size: 13px; line-height: 13px; font-weight: 600; transition: background 0.15s; }
+.pi-b:hover { background: var(--sp-tint2); }
+.pi-b[aria-pressed="true"] { background: var(--sp-ink); color: var(--sp-on); }
+
+/* ---- Economy x Birch Gold ---- */
+.sp-dollar { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+.d-in { display: flex; align-items: center; gap: 12px; margin: 16px 0 16px; }
+.d-amt { display: inline-flex; align-items: center; height: 56px; padding: 0 12px; border-radius: 4px; background: var(--sp-pg); font-size: 32px; line-height: 32px; font-weight: 600; }
+.d-amt input { width: 5.2ch; border: 0; padding: 0 0 0 2px; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.d-amt input::-webkit-outer-spin-button, .d-amt input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.d-amt input:focus { outline: none; }
+.d-amt:focus-within { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.d-in-t { font-size: 16px; color: var(--sp-sub); }
+.d-year { font-size: 32px; line-height: 32px; font-weight: 600; }
+.d-range { width: 100%; margin: 0; accent-color: var(--sp-ink); cursor: pointer; }
+.d-big { margin-top: 28px !important; font-size: 56px; line-height: 56px; font-weight: 600; letter-spacing: -0.02em; }
+.d-say { margin-top: 8px !important; font-size: 16px; line-height: 24px; }
+.d-lost { margin-top: 12px !important; font-size: 14px; line-height: 20px; color: var(--sp-sub); }
+.d-lost b { color: var(--sp-ink); font-weight: 600; }
+.d-chart svg { display: block; margin-top: 12px; max-width: 100%; height: auto; touch-action: none; cursor: ew-resize; }
+.d-grid { stroke: var(--sp-line); stroke-width: 1; }
+.d-base { stroke: var(--sp-sub); stroke-width: 1; }
+.d-ax { fill: var(--sp-sub); font-size: 11px; font-family: 'Libre Franklin', system-ui, sans-serif; }
+.d-area { fill: var(--sp-ink); opacity: 0.08; }
+.d-line { fill: none; stroke: var(--sp-ink); stroke-width: 2; stroke-linejoin: round; }
+.d-cross { stroke: var(--sp-sub); stroke-width: 1; stroke-dasharray: 3 3; }
+.d-dot { fill: var(--sp-ink); stroke: var(--sp-tint); stroke-width: 2; }
+.mt-n { font-size: 16px; line-height: 20px; font-weight: 600; }
+.mt-n span { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--sp-sub); }
+.mt-p { font-size: 16px; line-height: 20px; font-weight: 600; text-align: right; }
+.mt-p span { display: flex; align-items: center; justify-content: flex-end; gap: 2px; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--sp-sub); }
+
+/* ---- Sports x DraftKings ---- */
+.sp-lines { padding-top: 16px; padding-bottom: 24px; }
+.l-row { display: grid; grid-template-columns: minmax(0, 1.5fr) 0.9fr 0.7fr 0.9fr minmax(0, 1.4fr); gap: 16px; align-items: center; padding: 16px 0; }
+.l-row + .l-row:not(.l-hd + .l-row) { box-shadow: inset 0 1px 0 var(--sp-line); }
+.l-hd { padding: 0 0 12px; font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.l-hd + .l-row { box-shadow: inset 0 1px 0 var(--sp-line); }
+.l-game p { font-size: 16px; line-height: 22px; }
+.l-game b { font-weight: 600; }
+.l-game span { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.l-tilt { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: var(--sp-tint2); color: var(--sp-ink); font-size: 12px; line-height: 16px; font-weight: 600; text-decoration: none; }
+.l-cell p { font-size: 14px; line-height: 22px; }
+.l-k { display: none; }
+.l-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.l-btns button { height: 40px; border-radius: 4px; background: var(--sp-pg); font-size: 14px; line-height: 14px; font-weight: 600; white-space: nowrap; transition: background 0.15s; }
+.l-btns button:hover { background: var(--sp-tint2); }
+.l-split p { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; font-weight: 600; }
+.l-split p span { display: inline-flex; align-items: center; gap: 2px; }
+.l-bar { display: flex; gap: 2px; height: 8px; margin: 6px 0; font-style: normal; }
+.l-bar i { display: block; height: 100%; font-style: normal; }
+.l-bar i:first-child { background: var(--sp-ink); border-radius: 4px 0 0 4px; }
+.l-bar i:last-child { flex: 1; background: var(--sp-tint2); border-radius: 0 4px 4px 0; }
+.l-undo { font-size: 12px; line-height: 16px; color: var(--sp-sub); text-decoration: underline; text-underline-offset: 2px; }
+.mv-g { font-size: 14px; line-height: 20px; font-weight: 600; }
+.mv-s { margin-top: 2px !important; font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.mv-n { display: flex; align-items: center; gap: 4px; flex: none; font-size: 16px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---- Lifestyle x Good Ranchers ---- */
+.sp-turkey { display: flex; flex-direction: column; gap: 32px; }
+.t-guests { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 32px; box-shadow: inset 0 -1px 0 var(--sp-line); }
+.t-guests .sp-over { font-size: 16px; line-height: 24px; color: var(--sp-ink); font-weight: 600; }
+.t-guests .sp-over span { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--sp-sub); }
+.t-step { display: flex; align-items: center; gap: 16px; }
+.t-step button { flex: none; width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; background: var(--sp-pg); transition: background 0.15s; }
+.t-step button:hover:not(:disabled) { background: var(--sp-tint2); }
+.t-step button:disabled { opacity: 0.4; cursor: default; }
+.t-step output { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
+.t-step output b { font-size: 48px; line-height: 48px; font-weight: 600; }
+.t-step output span { font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.t-plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.t-plan dt { font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.t-plan dd { margin: 8px 0 8px !important; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; }
+.t-plan p { font-size: 14px; line-height: 20px; color: var(--sp-sub); }
+.tp-m { font-size: 14px; line-height: 20px; font-weight: 600; }
+.tp-n { margin-top: 2px !important; font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.tp-t { flex: none; font-size: 20px; line-height: 24px; font-weight: 600; }
+
+/* ---- the desktop billboard, inside the 970 x 250 slot ---- */
+.sp-bb { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 48px; padding: 32px 48px; background: var(--b-bg); color: var(--b-ink); text-decoration: none; }
+.sp-bb .sp-cr-brand { grid-column: 1 / -1; }
+.sp-bb-txt { align-self: center; }
+.sp-bb h3 { font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -0.015em; }
+.sp-bb-txt p { margin-top: 8px !important; font-size: 16px; line-height: 24px; opacity: 0.84; max-width: 560px; }
+.sp-bb .sp-cta { align-self: center; grid-column: 2; grid-row: 2; }
+.sp-bb .sp-legal { grid-column: 1 / -1; margin-top: 0 !important; }
+
+/* ---- the native card in the feed: mark and creative fill the DS slots ---- */
+.sp-mark { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; background: var(--b-bg); color: var(--b-ac); font-family: 'Libre Franklin', system-ui, sans-serif; font-weight: 700; }
+.sp-mark { font-size: 18px; }
+.sp-art { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 7% 7%; border-radius: inherit; background: var(--b-bg); color: var(--b-ink); font-family: 'Libre Franklin', system-ui, sans-serif; container-type: inline-size; }
+.sp-art-k { font-size: max(11px, 2.4cqi); line-height: 1.3; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--b-ac); }
+.sp-art-n { font-size: 9.5cqi; line-height: 1; font-weight: 700; letter-spacing: -0.02em; }
+
+/* ---- phones ---- */
+.sp.ph { padding: 32px 16px 16px; }
+.sp.ph .sp-head { margin-bottom: 16px; }
+.sp.ph .sp-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sp.ph .sp-use { padding: 20px; }
+.sp.ph .sp-cr { padding: 24px; gap: 20px; }
+.sp.ph .sp-cr-txt h3 { font-size: 22px; line-height: 28px; }
+.sp.ph .sp-cr-txt p { font-size: 14px; line-height: 21px; }
+.sp.ph.rail { padding: 32px 16px 16px; }
+.sp.ph.rail .sp-head { flex-direction: row; align-items: baseline; margin-bottom: 4px; }
+.sp.ph .sp-gospel, .sp.ph .sp-dollar, .sp.ph .sp-turkey { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.sp.ph .g-verse { font-size: 22px; line-height: 30px; }
+.sp.ph .g-play { margin-top: 24px; }
+.sp.ph .d-big { font-size: 44px; line-height: 44px; margin-top: 20px !important; }
+.sp.ph .d-amt, .sp.ph .d-year { font-size: 26px; line-height: 26px; }
+.sp.ph .d-amt { height: 48px; }
+.sp.ph .sp-lines { padding: 4px 20px 20px; }
+.sp.ph .l-row { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'g g g' 's t m' 'p p p'; gap: 12px; }
+.sp.ph .l-game { grid-area: g; }
+.sp.ph .l-cell:nth-child(2) { grid-area: s; } .sp.ph .l-cell:nth-child(3) { grid-area: t; } .sp.ph .l-cell:nth-child(4) { grid-area: m; }
+.sp.ph .l-pick { grid-area: p; }
+.sp.ph .l-k { display: block; margin-bottom: 2px; font-size: 12px; line-height: 16px; color: var(--sp-sub); }
+.sp.ph .l-row + .l-row { box-shadow: inset 0 1px 0 var(--sp-line); }
+.sp.ph .t-plan { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.sp.ph .t-plan > div { padding: 16px 0; }
+.sp.ph .t-plan > div + div { box-shadow: inset 0 1px 0 var(--sp-line); }
+.sp.ph .t-plan dd { font-size: 22px; line-height: 28px; margin: 4px 0 4px !important; }
+.sp.ph .t-guests { flex-direction: column; align-items: stretch; gap: 16px; padding-bottom: 20px; }
+.sp.ph .sp-turkey { gap: 4px; }
+.sp.ph .t-step { justify-content: space-between; }
+@media (prefers-reduced-motion: reduce) { .g-bar i, .sp-cta, .sp-btn, .g-btn { transition: none; } }

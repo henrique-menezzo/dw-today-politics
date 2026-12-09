@@ -1,0 +1,27 @@
+{
+  "name": "dw-today-politics",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "assets": "node tools/assets.cjs",
+    "deploy": "sh tools/publish.sh",
+    "subpages": "sh tools/subpages.sh"
+  },
+  "dependencies": {
+    "@fontsource/libre-caslon-display": "^5.3.0",
+    "@fontsource/libre-caslon-text": "^5.1.0",
+    "@fontsource/libre-franklin": "^5.3.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-*
+raw
+tools/try*.cjs
+.DS_Store
+*.log
