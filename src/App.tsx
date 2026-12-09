@@ -19,6 +19,8 @@ const isHosted = (p: string): p is Hosted => p === 'punch' || p === 'upstream' |
 // sites with no app yet: on the app surface they show the mobile site
 const noApp = (p: string) => p === 'punch' || p === 'upstream';
 export type Tint = 'red' | 'neutral';
+// Punch only: author names in the sans (default) or in red Caslon serif, a variation the branding team is testing
+export type Authors = 'sans' | 'serif';
 const NAMES: Record<string, string> = { today: 'Today', politics: 'Politics', opinion: 'Opinion', punch: 'Punch', upstream: 'Upstream', finance: 'Finance' };
 // Opinion (Punch) is the separate exploration: on in dev and in the Punch build, off in the Today + Politics link
 export const PUNCH = import.meta.env.DEV || import.meta.env.VITE_PUNCH === '1';
@@ -42,12 +44,14 @@ function readState() {
   const surface = (s === 'mobile' || s === 'app' ? (s === 'app' && noApp(page) ? 'mobile' : s) : 'web') as Surface;
   const theme = (p.get('theme') === 'light' ? 'light' : 'dark') as Theme;
   const tint = (p.get('tint') === 'neutral' ? 'neutral' : 'red') as Tint;
-  return { page, surface, theme, tint };
+  const authors = (p.get('authors') === 'serif' ? 'serif' : 'sans') as Authors;
+  return { page, surface, theme, tint, authors };
 }
-function writeState(st: { page: Page; surface: Surface; theme: Theme; tint: Tint }) {
+function writeState(st: { page: Page; surface: Surface; theme: Theme; tint: Tint; authors: Authors }) {
   const p = new URLSearchParams(location.search);
   p.set('page', st.page); p.set('surface', st.surface); p.set('theme', st.theme);
   if (st.page === 'punch' || p.has('tint')) p.set('tint', st.tint);
+  if (st.page === 'punch' || p.has('authors')) p.set('authors', st.authors);
   history.replaceState(null, '', location.pathname + '?' + p.toString());
 }
 
@@ -331,8 +335,8 @@ export function PageView({ page, surface, theme, go, real }: { page: Page; surfa
 
 // where a page lives: Today and Politics in this app, Punch and Finance in their own builds
 const HUB_BASE = import.meta.env.BASE_URL;
-function srcFor(page: Page, surface: Surface, theme: Theme, tint: Tint, opts: { phone: boolean; intro: boolean }) {
-  if (page === 'punch') return `${HUB_BASE}punch/index.html?hub=1&theme=${theme}&tint=${tint}${opts.intro ? '' : '&intro=0'}&b=${__BUILD__}`;
+function srcFor(page: Page, surface: Surface, theme: Theme, tint: Tint, opts: { phone: boolean; intro: boolean; authors?: Authors }) {
+  if (page === 'punch') return `${HUB_BASE}punch/index.html?hub=1&theme=${theme}&tint=${tint}&authors=${opts.authors || 'sans'}${opts.intro ? '' : '&intro=0'}&b=${__BUILD__}`;
   // Upstream is version 74, a responsive site: inside the phone it is its mobile layout
   if (page === 'upstream') return `${HUB_BASE}upstream/index.html?v=74&panel=0&hub=1${opts.phone ? '&embed=1' : ''}&theme=${theme}&b=${__BUILD__}`;
   // Finance inside the phone frame is its embed (status bar included); full window it is the site itself
@@ -340,8 +344,8 @@ function srcFor(page: Page, surface: Surface, theme: Theme, tint: Tint, opts: { 
   return `${location.pathname}?embed=1&page=${page}&surface=${surface}&theme=${theme}&b=${__BUILD__}`;
 }
 
-function Stage({ page, surface, theme, tint, onPage, onGo }: { page: Page; surface: Surface; theme: Theme; tint: Tint; onPage: (p: Page) => void; onGo: (p: Page) => void }) {
-  const [frameSrc, setFrameSrc] = useState(() => srcFor(page, surface, theme, tint, { phone: true, intro: true }));
+function Stage({ page, surface, theme, tint, authors, onPage, onGo }: { page: Page; surface: Surface; theme: Theme; tint: Tint; authors: Authors; onPage: (p: Page) => void; onGo: (p: Page) => void }) {
+  const [frameSrc, setFrameSrc] = useState(() => srcFor(page, surface, theme, tint, { phone: true, intro: true, authors }));
   const frame = useRef<HTMLIFrameElement>(null);
   // the phone tells us when its tabs changed its page ({ dwPage }: we only follow), or asks us to open another
   // page ({ dwGo }: Punch and Finance live in other builds); we reload on our changes (surface, theme, a page picked)
@@ -364,9 +368,10 @@ function Stage({ page, surface, theme, tint, onPage, onGo }: { page: Page; surfa
     if (!ours && prev.surface === surface && prev.theme === theme) return;
     // Punch changes theme in place (no second entrance)
     if (!ours && page === 'punch' && prev.surface === surface) { frame.current?.contentWindow?.postMessage({ dwTheme: theme }, '*'); return; }
-    setFrameSrc(srcFor(page, surface, theme, tint, { phone: true, intro: ours }));
+    setFrameSrc(srcFor(page, surface, theme, tint, { phone: true, intro: ours, authors }));
   }, [surface, theme, page]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (page === 'punch') frame.current?.contentWindow?.postMessage({ dwTint: tint }, '*'); }, [tint, page]);
+  useEffect(() => { if (page === 'punch') frame.current?.contentWindow?.postMessage({ dwAuthors: authors }, '*'); }, [authors, page]);
   return (
     <div className="stage">
       <div className="stage-dev">
@@ -377,12 +382,13 @@ function Stage({ page, surface, theme, tint, onPage, onGo }: { page: Page; surfa
 }
 
 // Punch and Finance on the desktop site (and full screen on a real phone): their page fills the window
-function HostedPage({ page, surface, theme, tint, go, onLift }: { page: Hosted; surface: Surface; theme: Theme; tint: Tint; go: (p: Page) => void; onLift: (px: number) => void }) {
+function HostedPage({ page, surface, theme, tint, authors, go, onLift }: { page: Hosted; surface: Surface; theme: Theme; tint: Tint; authors: Authors; go: (p: Page) => void; onLift: (px: number) => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
   // Upstream and Finance take their theme from the address (they reload); Punch changes in place
-  const src = useMemo(() => srcFor(page, surface, theme, tint, { phone: false, intro: true }), [page, surface, page === 'punch' ? '' : theme]); // eslint-disable-line react-hooks/exhaustive-deps
+  const src = useMemo(() => srcFor(page, surface, theme, tint, { phone: false, intro: true, authors }), [page, surface, page === 'punch' ? '' : theme]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (page === 'punch') frame.current?.contentWindow?.postMessage({ dwTheme: theme }, '*'); }, [theme, page]);
   useEffect(() => { if (page === 'punch') frame.current?.contentWindow?.postMessage({ dwTint: tint }, '*'); }, [tint, page]);
+  useEffect(() => { if (page === 'punch') frame.current?.contentWindow?.postMessage({ dwAuthors: authors }, '*'); }, [authors, page]);
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow) return;
@@ -397,7 +403,7 @@ function HostedPage({ page, surface, theme, tint, go, onLift }: { page: Hosted; 
   return <iframe ref={frame} key={src} className="hub-frame" title={`${NAMES[page]} - The Daily Wire`} src={src} />;
 }
 
-function Switch({ surface, theme, tint, set, page, go, lift }: { surface: Surface; theme: Theme; tint: Tint; set: (p: Partial<{ surface: Surface; theme: Theme; tint: Tint }>) => void; page: Page; go: (p: Page) => void; lift: number }) {
+function Switch({ surface, theme, tint, authors, set, page, go, lift }: { surface: Surface; theme: Theme; tint: Tint; authors: Authors; set: (p: Partial<{ surface: Surface; theme: Theme; tint: Tint; authors: Authors }>) => void; page: Page; go: (p: Page) => void; lift: number }) {
   const [narrow, setNarrow] = useState(narrowNow);
   useEffect(() => {
     const mq = matchMedia('(max-width: 600px)');
@@ -420,6 +426,11 @@ function Switch({ surface, theme, tint, set, page, go, lift }: { surface: Surfac
       {page === 'punch' && (
         <div className="sw-seg" role="group" aria-label="Punch background">
           {(['red', 'neutral'] as const).map((t) => <button key={t} aria-pressed={tint === t} onClick={() => set({ tint: t })}><i className={'sw-dot ' + t} aria-hidden="true" />{t === 'red' ? 'Red' : 'Neutral'}</button>)}
+        </div>
+      )}
+      {page === 'punch' && (
+        <div className="sw-seg" role="group" aria-label="Punch author names">
+          <button aria-pressed={authors === 'serif'} onClick={() => set({ authors: authors === 'serif' ? 'sans' : 'serif' })}><i className="sw-aa" aria-hidden="true">Aa</i>Serif authors</button>
         </div>
       )}
       {SOLD && (
@@ -488,10 +499,10 @@ export function App() {
   return (
     <>
       {isHosted(page) && own && !EMBED
-        ? <HostedPage page={page} surface={surface} theme={st.theme} tint={st.tint} go={go} onLift={setLift} />
+        ? <HostedPage page={page} surface={surface} theme={st.theme} tint={st.tint} authors={st.authors} go={go} onLift={setLift} />
         : own ? <PageView page={page} surface={surface} theme={st.theme} go={go} real={narrow && !EMBED} />
-        : <Stage page={page} surface={surface} theme={st.theme} tint={st.tint} onPage={(p) => setSt((s) => ({ ...s, page: p }))} onGo={go} />}
-      {!EMBED && <Switch surface={surface} theme={st.theme} tint={st.tint} set={set} page={page} go={go} lift={isHosted(page) && own ? lift : 0} />}
+        : <Stage page={page} surface={surface} theme={st.theme} tint={st.tint} authors={st.authors} onPage={(p) => setSt((s) => ({ ...s, page: p }))} onGo={go} />}
+      {!EMBED && <Switch surface={surface} theme={st.theme} tint={st.tint} authors={st.authors} set={set} page={page} go={go} lift={isHosted(page) && own ? lift : 0} />}
     </>
   );
 }

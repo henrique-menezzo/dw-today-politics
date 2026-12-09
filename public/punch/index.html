@@ -1,8 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Punch Category Page</title>
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A prototype of the Daily Wire Punch opinion category page, with a lead story, columnist strip, quote cards, shorts, a featured personality section with a video short, a listen feature, a shop and a news feed. Viewers can switch dark and light themes, a red or neutral tint, and a serif style for author names. It resembles a news magazine section front.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -636,7 +637,13 @@
   @media (width <= 520px){ .theme-sw button{padding:8px 11px;gap:6px;font-size:13px} .theme-sw .ico{width:16px;height:16px} .theme-sw{white-space:nowrap} }
   .theme-sw .sw-div{width:1px;margin:6px 4px;background:var(--line-2)}
   .theme-sw .dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px currentColor}
-  @media (width <= 520px){ .theme-sw button[data-tint]{font-size:0;gap:0;padding:8px 10px} }
+  @media (width <= 520px){ .theme-sw button[data-tint],.theme-sw button[data-authors]{font-size:0;gap:0;padding:8px 10px} }
+  /* Variation: serif authors. Hero bylines in red serif, the authors row names in serif */
+  .theme-sw .aa{font-family:var(--serif);font-size:15px;line-height:1;width:20px;text-align:center}
+  :root[data-authors="serif"] .hero-grid .meta b{font-family:var(--serif);color:var(--brand);font-size:15px}
+  :root[data-authors="serif"] .strip .nm{font-family:var(--serif);font-weight:400;font-size:16px;line-height:19px}
+  :root[data-authors="serif"] .strip .nm .fn,:root[data-authors="serif"] .strip .nm .ln{display:block}
+  :root[data-authors="serif"] .strip .nm small{font-family:"Libre Franklin",system-ui,sans-serif}
   .theme-sw .dot.r{background:#2A1515}.theme-sw .dot.n{background:#1C1C1C}
   .ico{width:20px;height:20px;flex:none}
 
@@ -812,12 +819,12 @@
   </div>
 
   <nav class="strip" aria-label="Punch personalities">
-    <a href="#"><img src="av-ben.png" alt=""><span class="nm">Ben Domenech<small>Editor-at-large</small></span></a>
-    <a href="#"><img src="av-matt.png" alt=""><span class="nm">Matt Walsh<small>Personality</small></span></a>
-    <a href="#"><img src="av-chloe.png" alt=""><span class="nm">Chloe Trapanotto<small>Culture</small></span></a>
-    <a href="#"><img src="av-knowles.png" alt=""><span class="nm">Michael Knowles<small>Personality</small></span></a>
-    <a href="#"><img src="av-cabot.png" alt=""><span class="nm">Cabot Phillips<small>Politics</small></span></a>
-    <a href="#"><img src="host4.png" alt=""><span class="nm">Reagan Conrad<small>Culture</small></span></a>
+    <a href="#"><img src="av-ben.png" alt=""><span class="nm"><span class="fn">Ben</span> <span class="ln">Domenech</span><small>Editor-at-large</small></span></a>
+    <a href="#"><img src="av-matt.png" alt=""><span class="nm"><span class="fn">Matt</span> <span class="ln">Walsh</span><small>Personality</small></span></a>
+    <a href="#"><img src="av-chloe.png" alt=""><span class="nm"><span class="fn">Chloe</span> <span class="ln">Trapanotto</span><small>Culture</small></span></a>
+    <a href="#"><img src="av-knowles.png" alt=""><span class="nm"><span class="fn">Michael</span> <span class="ln">Knowles</span><small>Personality</small></span></a>
+    <a href="#"><img src="av-cabot.png" alt=""><span class="nm"><span class="fn">Cabot</span> <span class="ln">Phillips</span><small>Politics</small></span></a>
+    <a href="#"><img src="host4.png" alt=""><span class="nm"><span class="fn">Reagan</span> <span class="ln">Conrad</span><small>Culture</small></span></a>
   </nav>
 
   <!-- ============ This Week On Punch ============ -->
@@ -986,6 +993,8 @@
   <span class="sw-div" aria-hidden="true"></span>
   <button type="button" data-tint="red" aria-label="Red-tinted background"><span class="dot r" aria-hidden="true"></span>Red</button>
   <button type="button" data-tint="neutral" aria-label="Neutral background"><span class="dot n" aria-hidden="true"></span>Neutral</button>
+  <span class="sw-div" aria-hidden="true"></span>
+  <button type="button" data-authors aria-pressed="false" aria-label="Serif author names"><span class="aa" aria-hidden="true">Aa</span>Serif authors</button>
 </div>
 
 <script>
@@ -1008,6 +1017,10 @@ paint();
   const st = store.get('punch-tint'); if (st === 'neutral') root.dataset.tint = 'neutral';
   nb.forEach(b => b.addEventListener('click', () => { if (b.dataset.tint === 'neutral') root.dataset.tint = 'neutral'; else delete root.dataset.tint; store.set('punch-tint', b.dataset.tint); tpaint(); }));
   tpaint(); }
+{ const ab = document.querySelector('.theme-sw button[data-authors]');
+  const setA = on => { if (on) root.dataset.authors = 'serif'; else delete root.dataset.authors; ab.setAttribute('aria-pressed', on); };
+  setA(store.get('punch-authors') === 'serif');
+  ab.addEventListener('click', () => { const on = root.dataset.authors !== 'serif'; setA(on); store.set('punch-authors', on ? 'serif' : 'sans'); }); }
 
 /* ---------- Pinned header ---------- */
 new IntersectionObserver(([e]) => root.classList.toggle('pinned', !e.isIntersecting), {rootMargin:'-64px 0px 0px 0px'}).observe($('#top'));
@@ -1198,7 +1211,8 @@ document.querySelectorAll('[data-listen]').forEach(a=>a.addEventListener('click'
   const hosted = q.get('hub') === '1' && parent !== window;
   const setTheme = t => { if (t === 'dark' || t === 'light') { root.dataset.theme = t; document.querySelectorAll('.theme-sw button[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); } };
   const setTint = t => { if (t === 'neutral') root.dataset.tint = 'neutral'; else if (t === 'red') delete root.dataset.tint; };
-  setTheme(q.get('theme')); setTint(q.get('tint'));
+  const setAuthors = v => { if (v === 'serif') root.dataset.authors = 'serif'; else if (v === 'sans') delete root.dataset.authors; };
+  setTheme(q.get('theme')); setTint(q.get('tint')); if (hosted) setAuthors(q.get('authors'));
   const PAGE = { Today: 'today', Politics: 'politics', Upstream: 'upstream', Finance: 'finance' };
   document.querySelectorAll('.cbar-item').forEach(a => {
     const p = PAGE[a.textContent.trim()]; if (!p) return;
@@ -1212,7 +1226,7 @@ document.querySelectorAll('[data-listen]').forEach(a=>a.addEventListener('click'
   root.classList.add('hub');
   /* a theme change from the host does not replay the entrance */
   if (q.get('intro') === '0') { const i = document.getElementById('intro'); if (i) i.click(); }
-  addEventListener('message', e => { const d = e.data || {}; if (d.dwTheme) setTheme(d.dwTheme); if (d.dwTint) setTint(d.dwTint); });
+  addEventListener('message', e => { const d = e.data || {}; if (d.dwTheme) setTheme(d.dwTheme); if (d.dwTint) setTint(d.dwTint); if (d.dwAuthors) setAuthors(d.dwAuthors); });
   /* the Reader's Pass sheet rises from the bottom: the host's switch moves up with it, as the page's own did */
   const sheet = document.getElementById('sheet');
   const lift = () => parent.postMessage({ dwLift: sheet && sheet.classList.contains('on') ? sheet.querySelector('.sheet-in').offsetHeight + 16 : 0 }, '*');
@@ -1220,4 +1234,3 @@ document.querySelectorAll('[data-listen]').forEach(a=>a.addEventListener('click'
   lift();
 })();
 </script>
-</body></html>

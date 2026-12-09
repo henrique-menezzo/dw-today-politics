@@ -144,6 +144,7 @@ html.hosted, html.hosted body { overflow: hidden; }
 .sw-dot { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 50%; box-shadow: inset 0 0 0 1px currentColor; font-style: normal; }
 .sw-dot.red { background: #2a1515; }
 .sw-dot.neutral { background: #1c1c1c; }
+.sw-aa { display: inline-block; margin-right: 6px; font-family: 'Libre Caslon Text', Georgia, serif; font-style: normal; font-size: 14px; line-height: 1; }
 @media (prefers-reduced-motion: reduce) { .sw { transition: none; } }
 
 /* the Punch tab hovers in the brand red, as on the Punch page: the pill is the tab's 30-tall Label */
